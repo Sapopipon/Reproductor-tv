@@ -56,7 +56,7 @@ jobs:
 
       - name: Compilar APK (debug + release)
         working-directory: ${{ env.PROJECT_DIR }}
-        run: gradle --no-daemon :app:assembleDebug :app:assembleRelease -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintVitalReportRelease
+        run: gradle --no-daemon :app:assembleDebug :app:assembleRelease
 
       - name: Verificar símbolo JNI del motor Node
         working-directory: ${{ env.PROJECT_DIR }}
