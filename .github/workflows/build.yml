@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # necesario para publicar en Releases
     steps:
       - uses: actions/checkout@v4
 
@@ -64,3 +66,11 @@ jobs:
         with:
           name: Reproductor-apk
           path: salida/*.apk
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Reproductor build ${{ github.run_number }}
+          files: salida/*.apk
+          make_latest: true
